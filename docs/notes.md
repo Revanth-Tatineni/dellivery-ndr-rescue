@@ -22,11 +22,13 @@
 - Custom agent loop, with no LangChain or LangGraph.
 - Claude Haiku on AWS Bedrock, with the model set by configuration.
 - MongoDB for storage and Langfuse Cloud for tracing.
+- Every endpoint returns `status`, `message`, `errors` and `data`, except the eval hooks, whose format is fixed by the brief.
+- Logs mask phones, emails and pincodes by pattern. Free-text addresses have no reliable pattern, so customer text must never be put in a log message.
 
 ## Progress
 
 - [x] Repository setup
-- [ ] Backend scaffold
+- [x] Backend scaffold: config, response format, error handlers, masked async logging, MongoDB, health check
 - [ ] TMS client
 - [ ] NDR intake
 - [ ] Conversation agent and eval hooks
